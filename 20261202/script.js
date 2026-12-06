@@ -75,7 +75,7 @@ document.getElementById("submitBtn").onclick = function() {
     endGame();
   }
   else if(lm1<=0) {
-    document.getElementById("message").innerText = `下次再接再厲，正確答案是 ${answer}`;
+    document.getElementById("message").innerText = `下次再接再厲，正確答案是 ${answer}，請按下重新開始以再一次`;
     endGame();
   }
   else {
