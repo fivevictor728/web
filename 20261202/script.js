@@ -7,10 +7,17 @@ window.onload = initGame;
 function initGame() {
   answer = generateAnswer();
   attempts = 0;
+  lm1 = 10;
   document.getElementById("historyList").innerHTML = "";
   document.getElementById("message").innerText = "遊戲開始！請猜一個 3 位數字。";
   document.getElementById("lm").innerText = `剩餘次數：${lm1}`;
+
+  const userGuessInput=document.getElementById("userGuess");
+  const submitBtn = document.getElementById("submitBtn");
+
   document.getElementById("userGuess").value = "";
+  userGuessInput.disabled = false; // 解除輸入框鎖定
+  submitBtn.disabled = false;      // 解除按鈕鎖定
   console.log("答案是（除錯用）：", answer);
 }
 
@@ -43,6 +50,8 @@ document.getElementById("submitBtn").onclick = function() {
   }
 
   attempts++;
+  lm1--; // 每次有效猜測扣除 1 次剩餘次數
+  document.getElementById("lm").innerText = `剩餘次數：${lm1}`;
 
   // 2. 判定 A 和 B
   let a = 0;
@@ -58,23 +67,36 @@ document.getElementById("submitBtn").onclick = function() {
 
   // 3. 顯示結果與加入歷史紀錄
   let resultText = `${a}A${b}B`;
-  addHistory(input, resultText);
+  addHistory(input, resultText,  a===3);
 
   // 4. 判斷勝負
   if (a === 3) {
     document.getElementById("message").innerText = `🎉 恭喜答對！你一共猜了 ${attempts} 次！`;
-  } else {
+    endGame();
+  }
+  else if(lm1<=0) {
+    document.getElementById("message").innerText = `下次再接再厲，正確答案是 ${answer}`;
+    endGame();
+  }
+  else {
     document.getElementById("message").innerText = `最新結果：${resultText}（第 ${attempts} 次）`;
   }
 
   document.getElementById("userGuess").value = "";
 };
 
+function endGame() {
+  document.getElementById("userGuess").disabled = true;
+  document.getElementById("submitBtn").disabled = true;
+}
 // 增加紀錄至列表
-function addHistory(guess, result) {
+function addHistory(guess, result,isCorrect) {
   let ul = document.getElementById("historyList");
   let li = document.createElement("li");
   li.innerHTML = `第${attempts}次:<strong>${guess}</strong> <span>${result}</span>`;
+  if (isCorrect) {
+    li.classList.add("correct-item");
+    }
   ul.prepend(li); // 最新紀錄在最上面
 }
 
