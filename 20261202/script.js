@@ -71,7 +71,7 @@ document.getElementById("submitBtn").onclick = function() {
 
   // 4. 判斷勝負
   if (a === 3) {
-    document.getElementById("message").innerText = `🎉 恭喜答對！你一共猜了 ${attempts} 次！`;
+    document.getElementById("message").innerText = `🎉 恭喜答對！你一共猜了 ${attempts} 次！ 按下重新開始以再一次`;
     endGame();
   }
   else if(lm1<=0) {
