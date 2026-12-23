@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>聖誕倒數計時器 &amp; 接鈴鐺小遊戲</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="snowCanvas"></canvas>
+
+  <div class="hud-panel">
+    <h1>🎄 電機三乙劉子維聖誕倒數 &amp; 滑鼠接鈴鐺</h1>
+    <div class="status-badge" id="statusBadge">狀態：待機中（鈴鐺持續掉落，按「開始遊戲」計分）</div>
+
+    <div class="countdown">
+      <div class="time-box"><span id="days">00</span><small>天</small></div>
+      <div class="time-box"><span id="hours">00</span><small>時</small></div>
+      <div class="time-box"><span id="minutes">00</span><small>分</small></div>
+      <div class="time-box"><span id="seconds">00</span><small>秒</small></div>
+    </div>
+
+    <div class="score-bar">
+      <div>目前分數：<span id="score" class="score-value">0</span></div>
+      <div>最高紀錄：<span id="highScore" class="score-value">0</span></div>
+    </div>
+
+    <div class="legend">
+        <span><b class="bell-bronze">🔔</b> 銅鈴鐺 +10</span>
+      <span><b class="bell-silver">🔔</b> 銀鈴鐺 +20</span>
+      <span><b class="bell-gold">🔔</b> 金鈴鐺 +30</span>
+      <span><b class="bell-magic">🔔</b> 魔法鈴鐺 +100</span>
+      <span><b class="bomb">💣</b> 小炸彈 -50</span>
+    </div>
+
+    <div class="controls">
+      <button id="startBtn" class="btn-start" type="button">開始遊戲</button>
+      <button id="pauseBtn" class="btn-pause" type="button" disabled>暫停</button>
+      <button id="resetBtn" class="btn-reset" type="button">歸零重玩</button>
+    </div>
+
+    <div class="audio-controls">
+      <button id="bgmToggleBtn" class="btn-toggle" type="button">🎵 背景音樂：開</button>
+      <button id="sfxToggleBtn" class="btn-toggle" type="button">🔔 鈴鐺音效：開</button>
+    </div>
+  </div>
+
+  <div id="gameArea"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
